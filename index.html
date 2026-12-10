@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EFT PAI1104 · Evidencias de montaje</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --bg:#eef1f3; --sheet:#ffffff; --fg:#16212b; --muted:#5a6873; --rule:#cfd6dc; --field:#f7f9fa;
+  --accent:#1d5bb8; --accent-soft:#e3eaf3; --dev:#e0a21a; --ok:#1f7a4d; --ok-soft:#e1f2e8; --warn:#b4541a; --warn-soft:#fbeadf;
+  --f-disp:"Barlow Condensed","Arial Narrow",sans-serif; --f-body:"IBM Plex Sans",system-ui,sans-serif; --f-mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0f151b; --sheet:#161e26; --fg:#dfe6ec; --muted:#93a1ad; --rule:#2c3944; --field:#1b252e;
+  --accent:#6aa3ff; --accent-soft:#1c2a3a; --dev:#f0b93a; --ok:#5fcf95; --ok-soft:#17302a; --warn:#f0965c; --warn-soft:#33221a; color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15.5px/1.6 var(--f-body);padding:28px 16px 64px}
+.wrap{max-width:920px;margin:0 auto;display:flex;flex-direction:column;gap:24px}
+header{display:flex;flex-direction:column;gap:10px}
+.eyebrow{font:500 12px var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+h1{font:700 clamp(30px,6vw,50px)/1.02 var(--f-disp);margin:0;text-wrap:balance}
+h2{font:600 25px/1.1 var(--f-disp);margin:0;display:flex;gap:12px;align-items:baseline}
+h2 .n{font:500 14px var(--f-mono);color:var(--accent)}
+h3{font:600 18px/1.2 var(--f-disp);margin:4px 0 0;letter-spacing:.02em}
+p{margin:0;max-width:72ch}
+.lead{font-size:16.5px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:500 12px var(--f-mono);border:1px solid var(--rule);background:var(--sheet);padding:4px 9px;border-radius:3px;color:var(--muted)}
+.hint{font-size:13.5px;color:var(--muted)}
+.m{font-family:var(--f-mono);font-size:.92em}
+section.block{background:var(--sheet);border:1px solid var(--rule);padding:22px;display:flex;flex-direction:column;gap:14px}
+section.given{border-left:4px solid var(--accent)}
+section.dev{border-left:4px solid var(--dev)}
+.tagline{font:500 11.5px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+ul.l{margin:0;padding-left:20px}
+.seq{font:600 22px var(--f-mono);letter-spacing:.04em;color:var(--accent)}
+label{display:flex;flex-direction:column;gap:5px;font-size:14px;font-weight:500;min-width:0}
+input[type=text],input[type=date],textarea,select{font:15px var(--f-body);color:var(--fg);background:var(--field);border:1px solid var(--rule);border-radius:4px;padding:8px 10px;width:100%;min-width:0}
+textarea{resize:vertical;min-height:96px;line-height:1.5}
+td input[type=text],td select{padding:6px 8px;font-size:14px}
+input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-visible,.btnfile:focus-within{outline:2px solid var(--accent);outline-offset:1px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.tbl{overflow-x:auto;border:1px solid var(--rule)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font:600 12px var(--f-mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);background:var(--accent-soft)}
+tr:last-child td{border-bottom:0}
+button,.btnfile{font:500 14px var(--f-body);cursor:pointer;border-radius:4px;border:1px solid var(--rule);background:var(--sheet);color:var(--fg);padding:9px 14px;display:inline-flex;align-items:center;gap:6px;position:relative}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--sheet);font-weight:600}
+button.danger{color:var(--warn);border-color:var(--warn);background:transparent}
+button.ghost{background:transparent;border-color:transparent;padding:6px 8px}
+.btnfile input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.ph{border:1px solid var(--rule);background:var(--field);border-radius:6px;padding:8px;display:flex;flex-direction:column;gap:6px}
+.ph img{width:100%;height:150px;object-fit:contain;background:#fff;border-radius:4px}
+.ph input{font-size:13px;padding:6px 8px}
+.empty{border:1.5px dashed var(--rule);border-radius:6px;padding:14px;color:var(--muted);font-size:14px;background:var(--field)}
+.msg{padding:12px 14px;border-left:4px solid var(--warn);background:var(--warn-soft);font-size:14px;display:flex;flex-direction:column;gap:10px}
+.msg.ok{border-left-color:var(--ok);background:var(--ok-soft)}
+.msg ul{margin:0;padding-left:18px}
+.saved{font-size:13px;color:var(--muted)}
+footer{font-size:13px;color:var(--muted);border-top:1px solid var(--rule);padding-top:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="eyebrow">PAI1104 · Sistemas Electroneumáticos Industriales · Evaluación Final Transversal</div>
+  <h1>Evidencias de montaje y simulación</h1>
+  <p class="lead">Sube las capturas de FluidSIM y las fotografías del montaje físico, completa cada sección y genera el PDF que debes enviar a tu docente.</p>
+  <div class="chips"><span class="chip">Secuencia 1A1+ 2A1+ 1A1− 2A1−</span><span class="chip">Trabajo en parejas</span><span class="chip">FluidSIM + montaje físico</span><span class="chip">Entrega en PDF</span></div>
+</header>
+
+<section class="block" id="datos">
+  <h2>Datos de la entrega</h2>
+  <div class="grid2">
+    <label>Integrante 1<input type="text" id="f_int1" autocomplete="off" placeholder="Nombre y apellidos"></label>
+    <label>Integrante 2<input type="text" id="f_int2" autocomplete="off" placeholder="Nombre y apellidos"></label>
+    <label>Sección<input type="text" id="f_seccion" placeholder="Ej.: PAI1104-001D"></label>
+    <div class="grid2" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr))">
+      <label>Fecha<input type="date" id="f_fecha"></label>
+      <label>Docente<input type="text" id="f_docente"></label>
+    </div>
+  </div>
+</section>
+
+<section class="block given" id="contexto">
+  <h2><span class="n">01</span>Contexto de la evaluación</h2>
+  <p>Una empresa del rubro de alimentos y bebidas necesita automatizar el proceso de colocación de botellas en cajas. Su equipo debe diseñar, simular, montar y poner en marcha el sistema electroneumático que cumpla la secuencia:</p>
+  <p class="seq">1A1+ &nbsp;2A1+ &nbsp;1A1− &nbsp;2A1−</p>
+  <p>En esta página deben dejar la evidencia de su trabajo:</p>
+  <ul class="l">
+    <li>Capturas de FluidSIM: esquema neumático, esquema eléctrico de control y simulación funcionando.</li>
+    <li>Fotografías del montaje físico: parte neumática y conexiones eléctricas.</li>
+    <li>Resultados de las pruebas funcionales, fallas encontradas y conclusión.</li>
+  </ul>
+  <p class="hint">Las imágenes se reducen automáticamente para que el PDF no quede muy pesado. Tus avances se guardan en este navegador; si vas a cambiar de computador, descarga un respaldo (sección Entrega).</p>
+</section>
+
+<section class="block dev" id="s_secuencia">
+  <span class="tagline">Desarrollo de la pareja</span>
+  <h2><span class="n">02</span>Interpretación de la secuencia</h2>
+  <label>Explica la secuencia: qué hace cada cilindro en el proceso, qué señal inicia cada movimiento y cuál lo termina<textarea id="f_secuencia" rows="5"></textarea></label>
+</section>
+
+<section class="block dev" id="s_componentes">
+  <span class="tagline">Desarrollo de la pareja</span>
+  <h2><span class="n">03</span>Lista de componentes</h2>
+  <p class="hint">Incluye los elementos neumáticos y eléctricos usados, con su designación (1A1, 1V1, 1S1, K1…).</p>
+  <div class="tbl"><table>
+    <thead><tr><th style="width:18%">Designación</th><th>Componente</th><th style="width:10%">Cant.</th><th style="width:30%">Función</th><th style="width:40px"></th></tr></thead>
+    <tbody id="compBody"></tbody>
+  </table></div>
+  <div class="row"><button type="button" id="addComp">Agregar fila</button></div>
+</section>
+
+<section class="block dev" id="s_neu">
+  <span class="tagline">Desarrollo de la pareja · FluidSIM</span>
+  <h2><span class="n">04</span>Esquema neumático</h2>
+  <p class="hint">Captura del circuito neumático en FluidSIM, en posición inicial, con simbología ISO 1219 y designaciones visibles.</p>
+  <div id="g_neu"></div>
+</section>
+
+<section class="block dev" id="s_ele">
+  <span class="tagline">Desarrollo de la pareja · FluidSIM</span>
+  <h2><span class="n">05</span>Esquema eléctrico de control</h2>
+  <p class="hint">Captura del esquema eléctrico en FluidSIM, con las líneas numeradas.</p>
+  <div id="g_ele"></div>
+</section>
+
+<section class="block dev" id="s_sim">
+  <span class="tagline">Desarrollo de la pareja · FluidSIM</span>
+  <h2><span class="n">06</span>Simulación</h2>
+  <p class="hint">Capturas de la simulación funcionando: por ejemplo, el circuito durante 1A1+ y durante 2A1+.</p>
+  <div id="g_sim"></div>
+</section>
+
+<section class="block dev" id="s_montaje">
+  <span class="tagline">Desarrollo de la pareja · Laboratorio</span>
+  <h2><span class="n">07</span>Montaje físico</h2>
+  <h3>7.1 Montaje neumático</h3>
+  <div id="g_mneu"></div>
+  <h3>7.2 Conexiones eléctricas</h3>
+  <div id="g_mele"></div>
+  <label>Describe el montaje y cómo verificaron las conexiones antes de energizar<textarea id="f_montaje" rows="4"></textarea></label>
+</section>
+
+<section class="block dev" id="s_pruebas">
+  <span class="tagline">Desarrollo de la pareja · Laboratorio</span>
+  <h2><span class="n">08</span>Pruebas funcionales</h2>
+  <div class="grid2" style="grid-template-columns:repeat(auto-fit,minmax(200px,260px))">
+    <label>Presión de trabajo (bar)<input type="text" id="f_presion" placeholder="Ej.: 6"></label>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th>Verificación</th><th style="width:160px">Estado</th><th style="width:38%">Observación</th></tr></thead>
+    <tbody id="testBody"></tbody>
+  </table></div>
+  <h3>Evidencia de las pruebas <span class="hint" style="font-weight:400">(fotos del sistema funcionando, manómetro, etc.)</span></h3>
+  <div id="g_pruebas"></div>
+</section>
+
+<section class="block dev" id="s_fallas">
+  <span class="tagline">Desarrollo de la pareja</span>
+  <h2><span class="n">09</span>Fallas detectadas y corrección</h2>
+  <label>¿Qué fallas aparecieron durante la simulación o la puesta en marcha y cómo las corrigieron?<textarea id="f_fallas" rows="5"></textarea></label>
+</section>
+
+<section class="block dev" id="s_concl">
+  <span class="tagline">Desarrollo de la pareja</span>
+  <h2><span class="n">10</span>Conclusión</h2>
+  <label>¿Qué aprendieron y qué decisiones técnicas tomaron en el diseño? Fundamenten.<textarea id="f_concl" rows="6"></textarea></label>
+</section>
+
+<section class="block" id="entrega">
+  <h2>Entrega</h2>
+  <p>Revisa que todas las secciones estén completas y genera el PDF. Ese archivo es el que deben enviar a su docente. El PDF se crea en tu navegador: nada se sube a internet.</p>
+  <div class="row">
+    <button type="button" class="primary" id="pdfBtn">Generar PDF</button>
+    <button type="button" id="bkBtn">Descargar respaldo</button>
+    <span class="btnfile">Cargar respaldo<input type="file" id="bkFile" accept=".json,application/json" aria-label="Cargar respaldo"></span>
+    <span id="clearWrap"><button type="button" class="danger" id="clearBtn">Borrar todo</button></span>
+  </div>
+  <span class="saved" id="savedMsg"></span>
+  <div id="status" aria-live="polite"></div>
+</section>
+
+<footer>PAI1104 · Sistemas Electroneumáticos Industriales · Evaluación Final Transversal · Página de evidencias.</footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+(function(){
+const DB='eft-pai1104', STORE='kv', KEY='estado-v1';
+const GAL={neu:{max:3,label:'Esquema neumático'},ele:{max:3,label:'Esquema eléctrico'},sim:{max:4,label:'Simulación'},
+  mneu:{max:4,label:'Montaje neumático'},mele:{max:4,label:'Conexiones eléctricas'},pruebas:{max:4,label:'Pruebas'}};
+const TESTS=['Avance y retroceso correcto de los cilindros','Funcionamiento de los sensores o finales de carrera','Secuencia 1A1+ 2A1+ 1A1− 2A1− completa','Ausencia de fugas','Ajuste de presión y caudal','Liberación de presión antes de intervenir el circuito'];
+const ESTADOS=['No evaluado','Correcto','Con dificultad','No logrado'];
+const FIELDS=['int1','int2','seccion','fecha','docente','secuencia','montaje','presion','fallas','concl'];
+const blank=()=>({f:{},comp:[{d:'',c:'',q:'',fn:''},{d:'',c:'',q:'',fn:''},{d:'',c:'',q:'',fn:''}],tests:TESTS.map(()=>({e:'No evaluado',o:''})),img:Object.fromEntries(Object.keys(GAL).map(k=>[k,[]]))});
+let S=blank();
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* almacenamiento en IndexedDB (aguanta varias fotos) */
+function idb(){return new Promise((res,rej)=>{const r=indexedDB.open(DB,1);r.onupgradeneeded=()=>r.result.createObjectStore(STORE);r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);});}
+async function dbGet(){try{const d=await idb();return await new Promise(res=>{const t=d.transaction(STORE).objectStore(STORE).get(KEY);t.onsuccess=()=>res(t.result||null);t.onerror=()=>res(null);});}catch(e){return null;}}
+async function dbSet(v){try{const d=await idb();await new Promise((res,rej)=>{const t=d.transaction(STORE,'readwrite');t.objectStore(STORE).put(v,KEY);t.oncomplete=res;t.onerror=()=>rej(t.error);});return true;}catch(e){return false;}}
+async function dbDel(){try{const d=await idb();await new Promise(res=>{const t=d.transaction(STORE,'readwrite');t.objectStore(STORE).delete(KEY);t.oncomplete=res;t.onerror=res;});}catch(e){}}
+let tmr=null;
+function save(){clearTimeout(tmr);tmr=setTimeout(async()=>{const ok=await dbSet(S);$('savedMsg').textContent=ok?'Avance guardado en este navegador.':'No se pudo guardar el avance en este navegador. Descarga un respaldo antes de cerrar.';},400);}
+function merge(d){const b=blank();if(!d)return b;b.f=Object.assign({},d.f||{});if(Array.isArray(d.comp)&&d.comp.length)b.comp=d.comp;
+  if(Array.isArray(d.tests)&&d.tests.length===TESTS.length)b.tests=d.tests;Object.keys(GAL).forEach(k=>{if(d.img&&Array.isArray(d.img[k]))b.img[k]=d.img[k];});return b;}
+
+/* render */
+function render(){
+  FIELDS.forEach(k=>{$('f_'+k).value=S.f[k]||'';});
+  renderComp();renderTests();Object.keys(GAL).forEach(renderGal);
+}
+FIELDS.forEach(k=>$('f_'+k).addEventListener('input',e=>{S.f[k]=e.target.value;save();}));
+
+function renderComp(){
+  $('compBody').innerHTML=S.comp.map((r,i)=>`<tr>
+<td><input type="text" id="c_${i}_d" aria-label="Fila ${i+1}, designación" value="${esc(r.d)}"></td>
+<td><input type="text" id="c_${i}_c" aria-label="Fila ${i+1}, componente" value="${esc(r.c)}"></td>
+<td><input type="text" id="c_${i}_q" aria-label="Fila ${i+1}, cantidad" value="${esc(r.q)}"></td>
+<td><input type="text" id="c_${i}_fn" aria-label="Fila ${i+1}, función" value="${esc(r.fn)}"></td>
+<td><button type="button" class="ghost" id="c_${i}_x" aria-label="Quitar fila ${i+1}">×</button></td></tr>`).join('');
+  S.comp.forEach((r,i)=>{['d','c','q','fn'].forEach(k=>$(`c_${i}_${k}`).addEventListener('input',e=>{S.comp[i][k]=e.target.value;save();}));
+    $(`c_${i}_x`).addEventListener('click',()=>{S.comp.splice(i,1);if(!S.comp.length)S.comp.push({d:'',c:'',q:'',fn:''});renderComp();save();});});
+}
+$('addComp').addEventListener('click',()=>{S.comp.push({d:'',c:'',q:'',fn:''});renderComp();save();$(`c_${S.comp.length-1}_d`).focus();});
+
+function renderTests(){
+  $('testBody').innerHTML=TESTS.map((t,i)=>`<tr><td>${t}</td>
+<td><select id="t_${i}_e" aria-label="Estado: ${t}">${ESTADOS.map(o=>`<option${S.tests[i].e===o?' selected':''}>${o}</option>`).join('')}</select></td>
+<td><input type="text" id="t_${i}_o" aria-label="Observación: ${t}" value="${esc(S.tests[i].o)}"></td></tr>`).join('');
+  TESTS.forEach((t,i)=>{$(`t_${i}_e`).addEventListener('change',e=>{S.tests[i].e=e.target.value;save();});$(`t_${i}_o`).addEventListener('input',e=>{S.tests[i].o=e.target.value;save();});});
+}
+
+function renderGal(k){
+  const box=$('g_'+k),arr=S.img[k],max=GAL[k].max;
+  let h=arr.length?'<div class="gallery">'+arr.map((im,i)=>`<div class="ph"><img src="${im.src}" alt="${esc(GAL[k].label)} ${i+1}">
+<input type="text" id="cap_${k}_${i}" placeholder="Descripción de la imagen" value="${esc(im.cap||'')}" aria-label="Descripción de la imagen ${i+1}">
+<button type="button" class="danger" id="rm_${k}_${i}">Quitar</button></div>`).join('')+'</div>':'<div class="empty">Aún no hay imágenes. Formatos PNG o JPG.</div>';
+  if(arr.length<max)h+=`<div class="row"><span class="btnfile">Agregar imagen${max-arr.length>1?'es':''}<input type="file" id="file_${k}" accept="image/png,image/jpeg,image/webp" ${max-arr.length>1?'multiple':''} aria-label="Agregar imágenes"></span><span class="hint">Hasta ${max} imágenes.</span></div>`;
+  box.innerHTML=h;
+  arr.forEach((im,i)=>{$(`cap_${k}_${i}`).addEventListener('input',e=>{S.img[k][i].cap=e.target.value;save();});
+    $(`rm_${k}_${i}`).addEventListener('click',()=>{S.img[k].splice(i,1);renderGal(k);save();});});
+  const fi=$('file_'+k);if(fi)fi.addEventListener('change',async e=>{const files=[...e.target.files].slice(0,max-S.img[k].length);
+    for(const f of files){const im=await loadImg(f);if(im)S.img[k].push(im);}renderGal(k);save();});
+}
+function loadImg(file){return new Promise(res=>{const r=new FileReader();r.onload=()=>{const img=new Image();img.onload=()=>{
+  const sc=Math.min(1,1600/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.round(img.width*sc);c.height=Math.round(img.height*sc);
+  const g=c.getContext('2d');g.fillStyle='#ffffff';g.fillRect(0,0,c.width,c.height);g.drawImage(img,0,0,c.width,c.height);
+  res({src:c.toDataURL('image/jpeg',0.85),w:c.width,h:c.height,cap:''});};img.onerror=()=>{status('No se pudo leer '+esc(file.name)+'. Usa un archivo PNG o JPG.','warn');res(null);};img.src=r.result;};r.readAsDataURL(file);});}
+
+function status(html,kind){$('status').innerHTML=html?`<div class="msg${kind==='ok'?' ok':''}">${html}</div>`:'';}
+
+/* archivos */
+function download(name,blob){const u=URL.createObjectURL(blob);const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);}
+function slug(s){return String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^A-Za-z0-9]+/g,'_').replace(/^_|_$/g,'');}
+function baseName(){const a=(S.f.int1||'').trim().split(/\s+/),b=(S.f.int2||'').trim().split(/\s+/);
+  const n=[a[0]&&(a[0]+'_'+(a[1]||'')),b[0]&&(b[0]+'_'+(b[1]||''))].filter(Boolean).join('_');return 'EFT_PAI1104_'+(slug(n)||'pareja');}
+$('bkBtn').addEventListener('click',()=>{download(baseName()+'_respaldo.json',new Blob([JSON.stringify(S)],{type:'application/json'}));status('Respaldo descargado. Para recuperarlo, usa <b>Cargar respaldo</b>.','ok');});
+$('bkFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{S=merge(JSON.parse(r.result));render();save();status('Respaldo cargado.','ok');}catch(err){status('El archivo no es un respaldo válido de esta página.','warn');}};r.readAsText(f);e.target.value='';});
+$('clearBtn').addEventListener('click',()=>{
+  $('clearWrap').innerHTML='<span class="row"><span class="saved">¿Borrar todo el texto y las imágenes?</span><button type="button" class="danger" id="clearYes">Sí, borrar</button><button type="button" id="clearNo">Cancelar</button></span>';
+  $('clearNo').addEventListener('click',()=>location.reload());
+  $('clearYes').addEventListener('click',async()=>{await dbDel();location.reload();});
+});
+
+/* revisión */
+function missing(){const m=[],f=k=>(S.f[k]||'').trim();
+  if(!f('int1'))m.push('Integrante 1');if(!f('seccion'))m.push('Sección');if(!f('fecha'))m.push('Fecha');
+  if(!f('secuencia'))m.push('02 Interpretación de la secuencia');
+  if(!S.comp.some(r=>r.d.trim()||r.c.trim()))m.push('03 Lista de componentes');
+  if(!S.img.neu.length)m.push('04 Captura del esquema neumático');if(!S.img.ele.length)m.push('05 Captura del esquema eléctrico');
+  if(!S.img.sim.length)m.push('06 Capturas de la simulación');if(!S.img.mneu.length)m.push('07 Fotos del montaje neumático');
+  if(!S.img.mele.length)m.push('07 Fotos de las conexiones eléctricas');if(S.tests.some(t=>t.e==='No evaluado'))m.push('08 Estado de las pruebas');
+  if(!f('fallas'))m.push('09 Fallas detectadas y corrección');if(!f('concl'))m.push('10 Conclusión');return m;}
+
+/* PDF */
+const T=s=>String(s??'').normalize('NFC').replace(/[−–—]/g,'-').replace(/[“”]/g,'"').replace(/[‘’]/g,"'").replace(/…/g,'...').replace(/•/g,'-').replace(/[^\x00-\xFF\n]/g,'?');
+function buildPdf(){
+  const {jsPDF}=window.jspdf;const doc=new jsPDF({unit:'mm',format:'a4'});
+  const W=210,H=297,M=16,CW=W-2*M;let y=M;
+  const ensure=h=>{if(y+h>H-M-6){doc.addPage();y=M;}};
+  const h1=(t,need)=>{ensure(18+(need||0));y+=2;doc.setFont('helvetica','bold');doc.setFontSize(13);doc.setTextColor(29,91,184);doc.text(T(t),M,y+5);y+=8;doc.setDrawColor(207,214,220);doc.setLineWidth(0.3);doc.line(M,y,W-M,y);y+=5;doc.setTextColor(22,33,43);};
+  const h2=(t,need)=>{ensure(10+(need||0));doc.setFont('helvetica','bold');doc.setFontSize(11);doc.setTextColor(22,33,43);doc.text(T(t),M,y+4);y+=7;};
+  const para=(t,o={})=>{doc.setFont('helvetica',o.bold?'bold':'normal');doc.setFontSize(o.size||10.5);doc.setTextColor(...(o.color||[22,33,43]));
+    const lines=doc.splitTextToSize(T(t)||'(sin respuesta)',CW);lines.forEach(l=>{ensure(5.2);doc.text(l,M,y+4);y+=5.2;});y+=1.5;doc.setTextColor(22,33,43);};
+  const table=(head,rows,widths)=>{const draw=(cells,bold)=>{doc.setFont('helvetica',bold?'bold':'normal');doc.setFontSize(9.5);
+      const wr=cells.map((c,i)=>doc.splitTextToSize(T(c)||'-',widths[i]-3));const hh=Math.max(...wr.map(w=>w.length))*4.4+3;
+      ensure(hh);let x=M;if(bold){doc.setFillColor(227,234,243);doc.rect(M,y,CW,hh,'F');}
+      wr.forEach((w,i)=>{doc.text(w,x+1.5,y+4.6);x+=widths[i];});doc.setDrawColor(207,214,220);doc.line(M,y+hh,W-M,y+hh);y+=hh;};
+    draw(head,true);rows.forEach(r=>draw(r,false));y+=4;};
+  const images=(arr,label,opt)=>{if(!arr.length){para('(sin imágenes adjuntas)',{color:[90,104,115]});return;}
+    arr.forEach((im,i)=>{const maxH=opt&&opt.maxH||110;let w=CW,h=im.h*CW/im.w;if(h>maxH){h=maxH;w=im.w*h/im.h;}
+      ensure(h+9);doc.addImage(im.src,'JPEG',M+(CW-w)/2,y,w,h);y+=h+1.5;
+      doc.setFont('helvetica','normal');doc.setFontSize(8.8);doc.setTextColor(90,104,115);
+      doc.splitTextToSize(T(`${label} ${i+1}${im.cap?'. '+im.cap:''}`),CW).forEach(l=>{ensure(4.5);doc.text(l,W/2,y+3.5,{align:'center'});y+=4.3;});y+=4;doc.setTextColor(22,33,43);});};
+  const f=k=>S.f[k]||'';
+  const fh=(arr,maxH)=>{if(!arr.length)return 8;const im=arr[0];return Math.min(maxH||110,im.h*CW/im.w)+10;};
+
+  doc.setFont('helvetica','normal');doc.setFontSize(9.5);doc.setTextColor(90,104,115);doc.text('PAI1104 · SISTEMAS ELECTRONEUMÁTICOS INDUSTRIALES · EVALUACIÓN FINAL TRANSVERSAL',M,y+4);y+=10;
+  doc.setTextColor(22,33,43);doc.setFont('helvetica','bold');doc.setFontSize(20);doc.text('Evidencias de montaje y simulación',M,y+6);y+=11;
+  para('Proceso de colocación de botellas en cajas · Secuencia 1A1+ 2A1+ 1A1- 2A1-',{size:10,color:[90,104,115]});y+=2;
+  h1('Datos de la entrega');
+  table(['Campo','Dato'],[['Integrante 1',f('int1')],['Integrante 2',f('int2')],['Sección',f('seccion')],['Fecha',f('fecha')?f('fecha').split('-').reverse().join('-'):''],['Docente',f('docente')]],[42,CW-42]);
+  h1('02 Interpretación de la secuencia');para(f('secuencia'));
+  h1('03 Lista de componentes');
+  const rows=S.comp.filter(r=>r.d||r.c||r.q||r.fn).map(r=>[r.d,r.c,r.q,r.fn]);
+  if(rows.length)table(['Designación','Componente','Cant.','Función'],rows,[28,64,16,CW-108]);else para('(sin componentes)');
+  h1('04 Esquema neumático (FluidSIM)',fh(S.img.neu));images(S.img.neu,'Esquema neumático');
+  h1('05 Esquema eléctrico de control (FluidSIM)',fh(S.img.ele));images(S.img.ele,'Esquema eléctrico');
+  h1('06 Simulación',fh(S.img.sim,95));images(S.img.sim,'Simulación',{maxH:95});
+  h1('07 Montaje físico',fh(S.img.mneu,95)+8);h2('7.1 Montaje neumático',fh(S.img.mneu,95));images(S.img.mneu,'Montaje neumático',{maxH:95});
+  h2('7.2 Conexiones eléctricas',fh(S.img.mele,95));images(S.img.mele,'Conexiones eléctricas',{maxH:95});para(f('montaje'));
+  h1('08 Pruebas funcionales');para('Presión de trabajo: '+(f('presion')?f('presion')+' bar':'(no indicada)'));
+  table(['Verificación','Estado','Observación'],TESTS.map((t,i)=>[t,S.tests[i].e,S.tests[i].o]),[70,28,CW-98]);
+  if(S.img.pruebas.length){h2('Evidencia de las pruebas',fh(S.img.pruebas,95));images(S.img.pruebas,'Prueba',{maxH:95});}
+  h1('09 Fallas detectadas y corrección');para(f('fallas'));
+  h1('10 Conclusión');para(f('concl'));
+  const n=doc.getNumberOfPages(),pie=T(['EFT PAI1104',f('seccion'),[f('int1'),f('int2')].filter(Boolean).join(' / ')].filter(Boolean).join(' · '));
+  for(let p=1;p<=n;p++){doc.setPage(p);doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(90,104,115);doc.text(doc.splitTextToSize(pie,CW-20)[0],M,H-8);doc.text(`${p} / ${n}`,W-M,H-8,{align:'right'});}
+  return doc.output('blob');
+}
+function makePdf(){
+  if(!window.jspdf){status('No se pudo cargar el generador de PDF. Revisa tu conexión a internet y recarga la página: tu avance está guardado.','warn');return;}
+  let blob;try{blob=buildPdf();}catch(e){status('No se pudo armar el PDF. Revisa que las imágenes sean PNG o JPG e inténtalo de nuevo.','warn');return;}
+  download(baseName()+'.pdf',blob);
+  status(`PDF generado: <b>${esc(baseName())}.pdf</b>. Revisa tu carpeta de descargas y envíalo a tu docente.`,'ok');
+}
+$('pdfBtn').addEventListener('click',()=>{const m=missing();
+  if(m.length){status(`<b>Faltan secciones por completar:</b><ul>${m.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="row"><button type="button" class="primary" id="pdfAnyway">Generar de todos modos</button><button type="button" id="pdfCancel">Seguir completando</button></div>`,'warn');
+    $('pdfAnyway').addEventListener('click',makePdf);$('pdfCancel').addEventListener('click',()=>status(''));return;}
+  makePdf();});
+
+(async()=>{const d=await dbGet();S=merge(d);render();if(d)$('savedMsg').textContent='Se recuperó el avance guardado en este navegador.';})();
+})();
+</script>
+</body>
+</html>
